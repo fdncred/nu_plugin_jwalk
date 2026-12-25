@@ -1,14 +1,11 @@
 use crate::{
-    emit::{
-        WalkItem, WalkedEntry, finish_walk, spawn_item_stream, walk_root_entry,
-        walked_meta_from_std,
-    },
+    emit::{WalkItem, WalkedEntry, WalkedMeta, finish_walk, spawn_item_stream, walk_root_entry},
     options::{WalkOptions, is_hidden_name},
 };
 use nu_plugin::EngineInterface;
 use nu_protocol::{LabeledError, PipelineData};
 use std::{path::Path, sync::mpsc::SyncSender};
-use walkdir::{DirEntry, WalkDir};
+use walkdir::{DirEntry, Metadata, WalkDir};
 
 pub fn run(options: WalkOptions, engine: &EngineInterface) -> Result<PipelineData, LabeledError> {
     let start = std::time::Instant::now();
@@ -74,11 +71,22 @@ fn stream_walk(tx: &SyncSender<WalkItem>, options: &WalkOptions) {
     }
 }
 
+/// walkdir has its own `Metadata`, with no conversion from or to the one in `std::fs`.
+fn walked_meta(meta: Metadata) -> WalkedMeta {
+    WalkedMeta {
+        accessed: meta.accessed().ok(),
+        created: meta.created().ok(),
+        modified: meta.modified().ok(),
+        size: meta.len(),
+        readonly: meta.permissions().readonly(),
+    }
+}
+
 fn to_walked(entry: DirEntry, want_metadata: bool) -> WalkedEntry {
     let file_type = entry.file_type();
     let full_path = entry.path().to_path_buf();
     let metadata = if want_metadata {
-        entry.metadata().ok().map(walked_meta_from_std)
+        entry.metadata().ok().map(walked_meta)
     } else {
         None
     };

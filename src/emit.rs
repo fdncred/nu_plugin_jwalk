@@ -1,7 +1,6 @@
 use crate::options::WalkOptions;
-use chrono::{DateTime, Local};
 use nu_protocol::{
-    LabeledError, ListStream, PipelineData, ShellError, Signals, Span, Value, record,
+    DateTime, LabeledError, ListStream, PipelineData, ShellError, Signals, Span, Value, record,
 };
 use std::{
     ffi::OsString,
@@ -100,11 +99,8 @@ pub fn walked_meta_from_std(meta: Metadata) -> WalkedMeta {
 }
 
 fn system_time_value(time: Option<SystemTime>, span: Span) -> Value {
-    match time {
-        Some(time) => {
-            let dt: DateTime<Local> = time.into();
-            Value::date(dt.into(), span)
-        }
+    match time.and_then(DateTime::from_system_time) {
+        Some(date) => Value::date(date, span),
         None => Value::string(String::new(), span),
     }
 }

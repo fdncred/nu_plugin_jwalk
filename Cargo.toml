@@ -1,6 +1,6 @@
 [package]
 name = "nu_plugin_jwalk"
-version = "0.31.0"
+version = "0.32.0"
 authors = ["Darren Schroeder"]
 edition = "2024"
 repository = "https://github.com/fdncred/nu_plugin_jwalk"
@@ -11,9 +11,9 @@ license = "MIT"
 
 [dependencies]
 # nushell dependencies
-nu-plugin = "0.117.0"
-nu-protocol = "0.117.0"
-nu-path = "0.117.0"
+nu-plugin = "0.118.0"
+nu-protocol = "0.118.0"
+nu-path = "0.118.0"
 
 # for local development, you can use a path dependency
 # nu-plugin = { path = "../nushell/crates/nu-plugin", version = "0.98.0" }
@@ -21,11 +21,10 @@ nu-path = "0.117.0"
 # nu-path = { path = "../nushell/crates/nu-path", version = "0.98.0" }
 
 jwalk = "0.9.0"
-dua-core = "=6.1.0"
-ignore = "0.4.33"
-walkdir = "2.5.0"
-zlob = { version = "1.6.5", optional = true }
-chrono = "0.4.45"
+dua-core = "=7.1.0"
+ignore = "0.4.35"
+walkdir = "3.1.1"
+zlob = { version = "1.8.4", optional = true }
 omnipath = "0.1.6"
 
 [features]
